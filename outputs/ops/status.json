@@ -1,12 +1,10 @@
 {
- "issue_date": "2026-11-27",
+ "issue_date": "2026-11-28",
  "ages_days": {
-  "fiu_newest_entry": 18.0,
+  "fiu_newest_entry": 1.0,
   "afai_last_step": 1.0
  },
  "stale": {},
- "quiet_off_season": {
-  "fiu_newest_entry": 18.0
- },
+ "quiet_off_season": {},
  "p1_status": "ok"
 }
