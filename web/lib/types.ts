@@ -69,3 +69,8 @@ export interface TrackRecord {
   event_rate?: number;
   reliability?: { bin: number; p_mean: number; obs_freq: number; n: number }[];
 }
+
+/** Drift overlay: one MultiPoint feature per lead (particle positions at the end of that lead window). */
+export interface DriftOverlay {
+  features: { properties: { lead: number }; geometry: { coordinates: [number, number][] } }[];
+}

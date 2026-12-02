@@ -71,7 +71,7 @@ site smells. Labels come from FIU Sargassum Watch reports. Same-day reports are 
 ## Ethical considerations
 
 - A wrong low forecast could send crews elsewhere on a heavy day. The app shows climatology and the empirical band next to every
-  probability. It states the served model's test result on the map, crew-planner, track-record and methods pages, and "not a warning
+  probability. It states the served model's test result on the home page, crew-planner, track-record and methods pages, and "not a warning
   system" on every page.
 - FIU's beach reports are used with FIU's agreement. Only derived daily labels are published; photos and free text never are.
 
