@@ -10,7 +10,7 @@ knapsack. A daily GitHub Action issues and freezes a forecast and publishes a st
 
 ![Demo: drift-chart home page with beach data table and day picker, beach-by-beach forecast, crew planner, track record](docs/demo.gif)
 
-A 90-second narrated walkthrough: [docs/demo-90s.mp4](docs/demo-90s.mp4).
+A narrated walkthrough (about 2 minutes): [docs/demo-90s.mp4](docs/demo-90s.mp4).
 
 ## The result, up front
 
