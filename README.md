@@ -8,7 +8,9 @@ knapsack. A daily GitHub Action issues and freezes a forecast and publishes a st
 **Live app:** https://sargassum-forecast.vercel.app · **Static API:** `/api/v1/forecast/latest.json`,
 `/api/v1/track_record.json`, `/api/v1/sites.json` · Experimental research forecast, **not a warning system**.
 
-![Demo: forecast map with lead slider and drift overlay, crew planner, track record](docs/demo.gif)
+![Demo: drift-chart home page with beach data table and day picker, beach-by-beach forecast, crew planner, track record](docs/demo.gif)
+
+A 90-second narrated walkthrough: [docs/demo-90s.mp4](docs/demo-90s.mp4).
 
 ## The result, up front
 
@@ -73,7 +75,7 @@ flowchart LR
   M1 --> M2[M2 isotonic calibration]
   LAB --> EVAL[Evaluation: Brier, BSS, AUC,<br/>weekly block bootstrap]
   M2 --> DAILY[Daily job: freeze forecast,<br/>score matured, publish static API]
-  DAILY --> APP[Next.js app on Vercel<br/>map · crew planner · track record]
+  DAILY --> APP[Next.js app on Vercel<br/>drift chart · beach forecasts · crew planner · track record]
   DAILY --> COSTA[Costa ForecastProvider]
   M2 --> KS[Crew backtest<br/>Costa knapsack]
 ```
@@ -134,7 +136,7 @@ Beach observations: **FIU Sargassum Watch** (Marine Macroalgae Research Lab). FI
 photos and raw reports are never republished. Satellite AFAI: **NOAA AOML Atlantic OceanWatch / USF Optical
 Oceanography Lab** (Hu et al. 2015). Currents and winds: **E.U. Copernicus Marine Service Information**. Winds, waves and point
 currents: **Open-Meteo.com** (Météo-France, NOAA GFS). Tides: **NOAA CO-OPS**. SIR archive: **NOAA/USF**. Coastline: Natural
-Earth. Drift engine: **OpenDrift** (MET Norway). Map: © OpenStreetMap contributors. Terms for each source:
+Earth. Drift engine: **OpenDrift** (MET Norway). Terms for each source:
 [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
 
 Code: MIT ([LICENSE](LICENSE)). Model card: [docs/MODEL_CARD.md](docs/MODEL_CARD.md). Contact: nareshrajesh787@gmail.com.

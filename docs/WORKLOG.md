@@ -305,3 +305,10 @@ lead 2): every policy beats reactive. M2 (forecast) vs climatology: no detectabl
 - Added a collapsible "All data for <date>" table to the home hero (`web/components/HeroTable.tsx`): all 8 beaches, with forecast, usual,
   verified 80% range, issue-time model and drift index from `latest.json`, following the day picker. Open in the hero at 1240 px and wider;
   below that it is a closed disclosure under the hero. Still uncommitted.
+- Re-recorded `docs/demo.gif` (22 s silent highlight reel) and `docs/demo-90s.mp4` (1:52, narrated with the macOS `Samantha` voice) from the
+  redesigned site, because the old ones showed the OSM-map version. Recorded with Playwright against the static build, 1280×720.
+  Found and fixed a planner bug while recording: at odd crew-hour budgets the backtest chart was empty (the backtest ran only at even
+  budgets); it now shows the nearest tested budget and says so. README alt text, the data-sources table (OSM tiles → Natural Earth) and the
+  model card ("on the map" → "on the home page") were updated to match. `docs/demo-90s-male-voice.mp4` is the owner's untracked file and
+  still shows the old site.
+- Unverified: audio was not listened to (no audio device); narration timing was checked by decoding scene markers from the video frames.

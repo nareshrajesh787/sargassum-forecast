@@ -44,7 +44,10 @@ export default function Planner() {
   if (!plan) return null;
   const chosen = new Set(plan.forecast.ids.map(Number));
   const climChosen = new Set(plan.clim.ids.map(Number));
-  const bt = res.state === "ready" ? res.data.backtest.rows.filter((r) => r.budget_hours === budget) : [];
+  // The backtest only ran at some budgets (even hours), so show the nearest tested one rather than an empty chart.
+  const tested = res.state === "ready" ? [...new Set(res.data.backtest.rows.map((r) => r.budget_hours))].sort((a, b) => a - b) : [];
+  const btBudget = tested.length ? tested.reduce((a, b) => (Math.abs(b - budget) < Math.abs(a - budget) ? b : a)) : budget;
+  const bt = res.state === "ready" ? res.data.backtest.rows.filter((r) => r.budget_hours === btBudget) : [];
   const cells = res.state === "ready" ? res.data.backtest.all_leads_and_budgets_vs_climatology : undefined;
   const picked = plan.rows.map((r, i) => ({ r, i })).filter((x) => chosen.has(x.i));
   const used = plan.forecast.hours;
@@ -150,7 +153,8 @@ export default function Planner() {
                   {cells.forecast_fc?.better} and did worse in {cells.forecast_fc?.worse}.
                 </p>
               </div>
-              <h3 style={{ marginBottom: 6 }}>With {budget} crew-hours</h3>
+              <h3 style={{ marginBottom: 6 }}>With {btBudget} crew-hours</h3>
+              {btBudget !== budget && <p className="muted small" style={{ marginBottom: 6 }}>The backtest was not run at {budget} crew-hours, so this shows the nearest budget it was run at.</p>}
               <p className="muted small">{res.data.backtest.label} backtest on the 2025 and 2026 seasons, crews booked {res.data.backtest.booking_lead_days} days ahead. Share of the rough days an all-knowing planner would have covered, with 95% intervals.</p>
               <Forest
                 rows={POLICY_ORDER.map((p) => bt.find((r) => r.policy === p)).filter((r): r is NonNullable<typeof r> => !!r).map((r) => {

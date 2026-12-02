@@ -14,7 +14,7 @@ Every source keeps its own terms; code is MIT.
 | Natural Earth 10 m land | Coastline for distance-to-coast bands | Public domain. | No (downloaded to `data/raw/naturalearth`). |
 | Copernicus Marine `WIND_GLO_PHY_L4_MY_012_006` / `_NRT_012_004` (hourly 0.125° L4 winds) | Gridded 10 m wind for P1 drift (windage) | Copernicus Marine Service licence (attribution). Same account as SMOC. | No. |
 | OpenDrift (MET Norway) with roaring-landmask (GSHHG) | Lagrangian drift engine and coastline for stranding | GPL-2.0 (OpenDrift) — used as a library, not redistributed; GSHHG LGPL. Cite Dagestad et al. 2018. | No. |
-| OpenStreetMap tiles (web map) | Base map in the web app | © OpenStreetMap contributors (ODbL); tile usage policy applies. | No. |
+| Natural Earth 10m land | Coastlines for the home-page drift chart, simplified and baked into `web/lib/land.ts` | Public domain. Credited in the app footer. | No. |
 
 Live daily inputs (`ops/live.py`): Open-Meteo Forecast and Marine APIs (GFS, Météo-France), Copernicus SMOC forecast, AFAI
 (last 45 days), FIU (newest 2,000 entries), NOAA CO-OPS tides. Each daily forecast records hashes of its inputs.
