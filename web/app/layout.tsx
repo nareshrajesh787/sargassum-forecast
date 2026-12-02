@@ -1,33 +1,26 @@
 import type { Metadata, Viewport } from "next";
+import { Young_Serif, Public_Sans } from "next/font/google";
 import "./globals.css";
-import "maplibre-gl/dist/maplibre-gl.css";
 import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+
+const display = Young_Serif({ weight: "400", subsets: ["latin"], variable: "--font-display", display: "swap" });
+const body = Public_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Broward sargassum forecast",
   description: "Experimental beach-level sargassum forecast for 8 Broward County, FL beaches, scored against FIU Sargassum Watch reports.",
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#031a24" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Nav />
         <main id="main">{children}</main>
-        <footer>
-          <p>
-            Experimental research forecast, not a warning system. Beach observations: FIU Sargassum Watch (Marine
-            Macroalgae Research Lab). Satellite AFAI: NOAA AOML Atlantic OceanWatch and USF Optical Oceanography Lab.
-            Currents: E.U. Copernicus Marine Service Information. Winds and waves: Open-Meteo.com (Météo-France, NOAA
-            GFS). Tides: NOAA CO-OPS. Map data © OpenStreetMap contributors.
-          </p>
-          <p>
-            Code (MIT): <a href="https://github.com/nareshrajesh787/sargassum-forecast">github.com/nareshrajesh787/sargassum-forecast</a>.
-            Contact: nareshrajesh787@gmail.com
-          </p>
-        </footer>
+        <Footer />
       </body>
     </html>
   );

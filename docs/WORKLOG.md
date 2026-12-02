@@ -287,3 +287,21 @@ lead 2): every policy beats reactive. M2 (forecast) vs climatology: no detectabl
   returns nothing for titles containing "(> 3 days)". It now matches exact titles and comments on the open issue.
 - The cause of the alarm, FIU's newest entry dated 2026-11-09, is expected off-season (volunteers report mainly Mar–Oct). FIU
   staleness now alarms only in Mar–Oct and is otherwise recorded as `quiet_off_season` in `status.json`. AFAI and P1 alarm year-round.
+
+## 2026-12-01 — web redesign (branch `demo-video`, not committed)
+
+- Rebuilt the whole front end (`web/`): custom canvas hero chart of the Florida Straits with the P1 drift particles, 20-dot frequency
+  strips per beach, "how far to trust it" ledger, forest (dot-and-whisker) charts for the test results, a knapsack "bag" in the planner,
+  and a failure table from `failure_gallery.csv`. Fonts: Young Serif and Public Sans via `next/font` (self-hosted at build).
+- Removed `maplibre-gl` and the OSM tile dependency (smaller bundle, no third-party tile calls). Coastlines are Natural Earth 10m land
+  (public domain), baked into `web/lib/land.ts`; credit added to the footer.
+- Every number on the site is still read from `/api/v1/*.json` at runtime; no results numbers are hard-coded in copy. Wording
+  thresholds ("a little below usual") are in `web/lib/format.ts`.
+- Verified: `tsc --noEmit`, `npm test` (knapsack, 2 pass), `next build`, Playwright screenshots at 1440 and 390 px, no console errors,
+  keyboard arrows on the day picker.
+- Unverified: real-device Safari/Firefox rendering, screen-reader pass, behaviour in season (all beaches are ~3% today, so
+  high-probability colour ramp and "Some risk at X" headlines were not seen live). `honesty-cop` has not been run on the new copy.
+- Next: owner review, then commit and push to GitHub as agreed.
+- Added a collapsible "All data for <date>" table to the home hero (`web/components/HeroTable.tsx`): all 8 beaches, with forecast, usual,
+  verified 80% range, issue-time model and drift index from `latest.json`, following the day picker. Open in the hero at 1240 px and wider;
+  below that it is a closed disclosure under the hero. Still uncommitted.

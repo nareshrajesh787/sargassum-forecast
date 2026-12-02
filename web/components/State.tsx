@@ -3,8 +3,8 @@ export function Loading({ what }: { what: string }) {
 }
 export function ErrorBox({ message }: { message: string }) {
   return (
-    <div className="state notice" role="alert">
-      Could not load data: {message}. The static API may not have been published yet; try again later.
+    <div className="state err" role="alert">
+      Could not load data ({message}). The daily forecast file may not be published yet. Try again in a few minutes.
     </div>
   );
 }
