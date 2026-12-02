@@ -176,7 +176,7 @@ The whole system can run for $0 a month: a daily GitHub Action computes forecast
 
 ## Agentic implementation plan
 
-One Claude Code session runs each phase from `KICKOFF.md` and stops at each gate for a 20-minute review from you. Phases 5 and 6 run in parallel worktrees. Expected calendar time is about 4 weeks; your total time is about 5 hours.
+One Claude Code session runs each phase from `docs/KICKOFF.md` and stops at each gate for a 20-minute review from you. Phases 5 and 6 run in parallel worktrees. Expected calendar time is about 4 weeks; your total time is about 5 hours.
 
 | Phase | Days | What the agent builds | Gate: done when | Your time |
 | --- | --- | --- | --- | --- |
@@ -194,25 +194,31 @@ One Claude Code session runs each phase from `KICKOFF.md` and stops at each gate
 
 - `docs/SPEC.md`: this doc, exported as Markdown. It is authoritative, and agents never edit it without your approval.
 - `CLAUDE.md`: the rules. Never push to `main`; no secrets in the repo; every number in docs comes from a committed output file; time-based splits only; seeds fixed; stop and report before any paid call; keep `WORKLOG.md` current; do not touch the test seasons before G4.
-- `KICKOFF.md`: one prompt that runs the phases in order and stops at each gate with a short summary for you.
+- `docs/KICKOFF.md`: one prompt that runs the phases in order and stops at each gate with a short summary for you.
 - Subagents: `data-verifier` (checks adapters against live sources), `leakage-cop` (audits feature timestamps and splits), `honesty-cop` (checks every claim in the README and app against outputs).
 - Hooks: a Stop hook that runs `pytest` plus lint. Deny rules for `git push --force`, publishing commands, and writes to `data/test_lock/`.
 
-**Repo layout.**
+**Repo layout (as built).**
 
 ```
 sargassum-forecast/
-  pipeline/ingest/   afai.py  fiu.py  copernicus.py  openmeteo.py  sir_archive.py
-  pipeline/labels/   pipeline/features/
-  physics/           drift.py (OpenDrift)  arrivals.py
-  models/            baselines.py  gbm.py  calibrate.py
-  eval/              metrics.py  bootstrap.py  ablations.py  gallery.py
-  decision/          knapsack.py (from Costa, attributed)  backtest.py
-  web/               Next.js app + ts knapsack
-  outputs/           committed results tables, figures, forecasts/, track_record.json
-  docs/              SPEC.md  MODEL_CARD.md  DATA_SOURCES.md  FEASIBILITY.md  WORKLOG.md
-  .github/workflows/ ci.yml  daily.yml  sir_archive.yml
-  CLAUDE.md  KICKOFF.md  Makefile
+  pipeline/ingest/    afai.py  fiu.py  copernicus.py  openmeteo.py  tides.py  sir_archive.py
+  pipeline/labels/    fiu_labels.py
+  pipeline/features/  afai_grid.py  build.py
+  physics/            drift.py (OpenDrift)  forcing.py  seed.py  arrivals.py  score.py
+  models/             baselines.py  hybrid.py  artifacts/ (frozen forecast bundle)
+  eval/               metrics.py  bootstrap.py  run_val.py  run_hybrid.py  run_test.py  figures.py  gallery.py
+  decision/           knapsack.py (from Costa, attributed)  backtest.py
+  ops/                daily.py  live.py  intervals.py  bundle.py  publish_results.py
+  web/                Next.js static app (app/, components/, lib/) + TypeScript knapsack
+  outputs/            committed results tables, figures, forecasts/, track_record.json
+  tests/              pytest suite
+  spike/              Phase 1 feasibility scripts
+  archive/sir/        manifest of the daily SIR archive (files live in GitHub releases)
+  docs/               SPEC.md  KICKOFF.md  MODEL_CARD.md  RESULTS.md  DATA_SOURCES.md  FEASIBILITY.md  WORKLOG.md  demo files
+  .github/workflows/  ci.yml  daily.yml  fiu_snapshot.yml  sir_archive.yml
+  .claude/agents/     data-verifier  leakage-cop  honesty-cop
+  CLAUDE.md  README.md  LICENSE  NOTICE.md  CITATION.cff  Makefile  pyproject.toml  uv.lock
 ```
 
 ## Risks and fallbacks

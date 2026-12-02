@@ -329,3 +329,6 @@ lead 2): every policy beats reactive. M2 (forecast) vs climatology: no detectabl
   NOTICE and citation links.
 - Moved `KICKOFF.md` to `docs/KICKOFF.md` (content unchanged). `docs/SPEC.md` still shows it at the repo root in its layout sketch; the SPEC was
   left untouched because it needs the owner's approval to edit.
+- `docs/SPEC.md`, with the owner's approval: replaced the planned repo-layout sketch with the layout as built (KICKOFF.md now under `docs/`) and
+  pointed the two `KICKOFF.md` mentions at `docs/KICKOFF.md`. No other SPEC content changed. Deleted the untracked, outdated
+  `docs/demo-90s-male-voice.mp4` (never committed).
