@@ -327,3 +327,5 @@ lead 2): every policy beats reactive. M2 (forecast) vs climatology: no detectabl
   upgrade, deferred. The site is a static export built from first-party CSS.
 - README: badges, at-a-glance block, "Use the forecast" (API table and example), "Project status" (incl. record gaps), updated repository layout,
   NOTICE and citation links.
+- Moved `KICKOFF.md` to `docs/KICKOFF.md` (content unchanged). `docs/SPEC.md` still shows it at the repo root in its layout sketch; the SPEC was
+  left untouched because it needs the owner's approval to edit.
