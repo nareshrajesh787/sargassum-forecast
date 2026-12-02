@@ -314,3 +314,16 @@ lead 2): every policy beats reactive. M2 (forecast) vs climatology: no detectabl
 - Unverified: audio was not listened to (no audio device); narration timing was checked by decoding scene markers from the video frames.
 - The README GIF kept rendering the old version on github.com after PR #29 even though `docs/demo.gif` on `main` was the new file (GitHub caches
   the rendered image). Renamed it to `docs/demo-redesign.gif` so the README link is a fresh URL.
+
+## 2026-12-02 — repo cleanup for release
+
+- Audit: all 11 non-default remote branches are merged into `main` (PRs #1–#30); no open issues or PRs. `make test`: 88 pytest pass, ruff and
+  mypy clean, TypeScript knapsack test passes. Live site serves the 2026-12-01 forecast; daily job healthy (29 Nov failed on an Open-Meteo
+  HTTP 429, 30 Nov had no scheduled run; neither can be back-filled).
+- Correction: a remark during the redesign that the forecast looked "7 days stale" was wrong. It came from a local checkout that was behind `main`.
+- `LICENSE` is now the plain MIT text (GitHub reported `NOASSERTION` because extra paragraphs were appended); the data-terms and Costa credit
+  moved to `NOTICE.md`. Added `CITATION.cff`. Untracked a committed `.DS_Store`.
+- `next` 15.5.27 to 15.5.29 (removes the critical advisory). Two advisories remain (Next moderate, PostCSS high) and need Next 16, a major
+  upgrade, deferred. The site is a static export built from first-party CSS.
+- README: badges, at-a-glance block, "Use the forecast" (API table and example), "Project status" (incl. record gaps), updated repository layout,
+  NOTICE and citation links.

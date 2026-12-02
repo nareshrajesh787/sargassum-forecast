@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this forecast or its results, please cite it as below."
+title: "Sargassum forecast for Broward County beaches"
+type: software
+authors:
+  - family-names: Rajesh
+    given-names: Naresh
+repository-code: "https://github.com/nareshrajesh787/sargassum-forecast"
+url: "https://sargassum-forecast.vercel.app"
+license: MIT
+abstract: >-
+  A beach-level sargassum forecast for 8 Broward County, Florida beaches, scored against FIU Sargassum Watch
+  citizen-science reports. It combines NOAA/USF satellite detections, an OpenDrift drift model and a LightGBM hybrid,
+  and reports every model against persistence and climatology with block-bootstrap intervals.
+keywords:
+  - sargassum
+  - forecasting
+  - citizen science
+  - OpenDrift

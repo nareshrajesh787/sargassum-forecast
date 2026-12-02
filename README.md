@@ -1,16 +1,25 @@
-# sargassum-forecast
+# Sargassum forecast for Broward County beaches
+
+[![CI](https://github.com/nareshrajesh787/sargassum-forecast/actions/workflows/ci.yml/badge.svg)](https://github.com/nareshrajesh787/sargassum-forecast/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Live site](https://img.shields.io/badge/live%20site-sargassum--forecast.vercel.app-0a4256)](https://sargassum-forecast.vercel.app)
 
 A beach-level sargassum forecast for 8 Broward County, Florida beaches. Each forecast is scored against FIU Sargassum
 Watch citizen-science reports. The system combines NOAA/USF satellite sargassum detections (AFAI), a Lagrangian drift
 model (OpenDrift with Copernicus currents), a LightGBM hybrid, and a crew-allocation planner built on Costa's exact
 knapsack. A daily GitHub Action issues and freezes a forecast and publishes a static API. A small web app reads that API.
 
-**Live app:** https://sargassum-forecast.vercel.app · **Static API:** `/api/v1/forecast/latest.json`,
-`/api/v1/track_record.json`, `/api/v1/sites.json` · Experimental research forecast, **not a warning system**.
-
 ![Demo: drift-chart home page with beach data table and day picker, beach-by-beach forecast, crew planner, track record](docs/demo-redesign.gif)
 
-A narrated walkthrough (about 2 minutes): [docs/demo-90s.mp4](docs/demo-90s.mp4).
+**[Live site](https://sargassum-forecast.vercel.app)** | [Narrated walkthrough (about 2 minutes)](docs/demo-90s.mp4) | [Model card](docs/MODEL_CARD.md) | [Results](docs/RESULTS.md)
+
+> Experimental research forecast, **not a warning system**.
+
+**At a glance**
+- **Forecasts:** the chance of a rough day (brown water or a smell) at each beach, 1, 2, 3, 5 and 7 days ahead.
+- **Headline result:** negative, and reported as prominently as a positive one. No model that uses only forecast-time information
+  beat a per-beach seasonal climatology on the held-out 2025 and 2026 seasons (details below).
+- **Live record:** forecasts are frozen daily before observations arrive and scored automatically as beach reports come in.
 
 ## The result, up front
 
@@ -48,6 +57,25 @@ What else the test showed (details and every source in **[docs/RESULTS.md](docs/
 
 The live 2027 season is the next real test. Forecasts are frozen daily before observations arrive and scored automatically
 in `/api/v1/track_record.json`.
+
+## Use the forecast
+
+The site reads plain static JSON files. No key is needed, and they are refreshed daily by the GitHub Action.
+
+| File | Contents |
+| --- | --- |
+| `/api/v1/forecast/latest.json` | The latest frozen forecast: for each beach and each lead (1, 2, 3, 5, 7 days), the probability, its empirical 80% band, climatology, the issue-time-only model and the drift index |
+| `/api/v1/forecast/YYYY-MM-DD.json` | The forecast issued on that date |
+| `/api/v1/track_record.json` | Live scoring so far |
+| `/api/v1/results.json` | The held-out test results shown on the site |
+| `/api/v1/sites.json` | Beach ids and coordinates |
+| `/api/v1/drift/latest.geojson` | Drift-model particle positions at the end of each lead window |
+
+```bash
+curl -s https://sargassum-forecast.vercel.app/api/v1/forecast/latest.json | jq '.sites[0].leads[0]'
+```
+
+If you show the numbers elsewhere, keep the `disclaimer` and `attribution` fields with them.
 
 ## How it works
 
@@ -102,7 +130,7 @@ uv run python -m ops.daily --scratch /tmp/run   # one end-to-end daily forecast 
 ```
 
 `make results` re-scores the test seasons only if the retrained model hash matches the frozen one (`eval/run_test.py`).
-The web app is in `web/` (`npm install && npm run build`, a static export).
+The web app is in `web/`. Run it locally with `cd web && npm ci && npm run dev`, or build the static export with `npm run build`.
 
 ## Repository layout
 
@@ -116,8 +144,22 @@ decision/           Costa knapsack port + simulated crew backtest
 ops/                daily job, live inputs, empirical intervals, API results publisher
 web/                Next.js app (static export) + TypeScript knapsack
 outputs/            every committed table and figure; forecasts/ and track_record.json (daily)
+tests/              pytest suite (labels, features, leakage, drift, hybrid, backtest, ops)
+spike/              Phase 1 feasibility scripts behind docs/FEASIBILITY.md
+archive/sir/        manifest of the daily NOAA/USF SIR archive (the files live in GitHub releases)
+.github/workflows/  CI, daily forecast, FIU snapshot, SIR archive
+.claude/agents/     audit subagents used during the build (data verifier, leakage, honesty)
 docs/               SPEC, FEASIBILITY, RESULTS, MODEL_CARD, DATA_SOURCES, WORKLOG
 ```
+
+## Project status
+
+- **Frozen:** the models are frozen at tag `v0.1-test-frozen`, and the 2025 and 2026 test seasons were scored once.
+- **Running:** the daily job has run unattended since mid-November 2026. It commits `forecast: YYYY-MM-DD` and the day's SIR archive.
+- **Gaps in the record:** some days are missing from the forecast record. For example, on 29 Nov 2026 Open-Meteo rate-limited the
+  runner (HTTP 429), and on 30 Nov no scheduled run started. A forecast cannot be back-filled without breaking the freeze,
+  so gaps stay as gaps.
+- **Off-season:** November to February dates are outside the validated season and are flagged as such on the site.
 
 ## Limitations
 
@@ -139,4 +181,5 @@ currents: **Open-Meteo.com** (Météo-France, NOAA GFS). Tides: **NOAA CO-OPS**.
 Earth. Drift engine: **OpenDrift** (MET Norway). Terms for each source:
 [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
 
-Code: MIT ([LICENSE](LICENSE)). Model card: [docs/MODEL_CARD.md](docs/MODEL_CARD.md). Contact: nareshrajesh787@gmail.com.
+Code: MIT ([LICENSE](LICENSE); data terms and the Costa knapsack credit are in [NOTICE.md](NOTICE.md)). Model card: [docs/MODEL_CARD.md](docs/MODEL_CARD.md).
+To cite this work, see [CITATION.cff](CITATION.cff). Contact: nareshrajesh787@gmail.com.
