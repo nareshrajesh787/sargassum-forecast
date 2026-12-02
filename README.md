@@ -8,7 +8,7 @@ knapsack. A daily GitHub Action issues and freezes a forecast and publishes a st
 **Live app:** https://sargassum-forecast.vercel.app · **Static API:** `/api/v1/forecast/latest.json`,
 `/api/v1/track_record.json`, `/api/v1/sites.json` · Experimental research forecast, **not a warning system**.
 
-![Demo: drift-chart home page with beach data table and day picker, beach-by-beach forecast, crew planner, track record](docs/demo.gif)
+![Demo: drift-chart home page with beach data table and day picker, beach-by-beach forecast, crew planner, track record](docs/demo-redesign.gif)
 
 A narrated walkthrough (about 2 minutes): [docs/demo-90s.mp4](docs/demo-90s.mp4).
 
