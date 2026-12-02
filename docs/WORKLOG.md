@@ -312,3 +312,5 @@ lead 2): every policy beats reactive. M2 (forecast) vs climatology: no detectabl
   model card ("on the map" → "on the home page") were updated to match. `docs/demo-90s-male-voice.mp4` is the owner's untracked file and
   still shows the old site.
 - Unverified: audio was not listened to (no audio device); narration timing was checked by decoding scene markers from the video frames.
+- The README GIF kept rendering the old version on github.com after PR #29 even though `docs/demo.gif` on `main` was the new file (GitHub caches
+  the rendered image). Renamed it to `docs/demo-redesign.gif` so the README link is a fresh URL.
