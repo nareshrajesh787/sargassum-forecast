@@ -1,7 +1,7 @@
 {
- "issue_date": "2026-12-06",
+ "issue_date": "2026-12-08",
  "ages_days": {
-  "fiu_newest_entry": 3.0,
+  "fiu_newest_entry": 1.0,
   "afai_last_step": 1.0
  },
  "stale": {},
