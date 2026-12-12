@@ -3,6 +3,7 @@
 [![CI](https://github.com/nareshrajesh787/sargassum-forecast/actions/workflows/ci.yml/badge.svg)](https://github.com/nareshrajesh787/sargassum-forecast/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Live site](https://img.shields.io/badge/live%20site-sargassum--forecast.vercel.app-0a4256)](https://sargassum-forecast.vercel.app)
+[![On GitHub's Eye View](https://img.shields.io/badge/on-GitHub's_Eye_View-39d0ff)](https://johnnythetank.github.io/githubs-eye-view/#layers=broward-sargassum-forecast)
 
 A beach-level sargassum forecast for 8 Broward County, Florida beaches. Each forecast is scored against FIU Sargassum
 Watch citizen-science reports. The system combines NOAA/USF satellite sargassum detections (AFAI), a Lagrangian drift
