@@ -1,7 +1,7 @@
 {
- "issue_date": "2026-12-20",
- "issue_time": "2026-12-20T12:00:00Z",
- "generated_utc": "2026-12-20T18:04:14Z",
+ "issue_date": "2026-12-21",
+ "issue_time": "2026-12-21T12:00:00Z",
+ "generated_utc": "2026-12-21T21:50:26Z",
  "model_version": "v0.1-test-frozen",
  "served_model": "M2",
  "target": "P(moderate-or-worse sargassum day: severity >= 2) at the beach on the target date",
@@ -9,16 +9,16 @@
  "p1_status": "ok",
  "inputs": {
   "fiu_newest_entry": "2026-12-07T22:26:49.000Z",
-  "afai_last_step": "2026-12-19",
-  "p1_seed_field_day": "2026-12-19",
+  "afai_last_step": "2026-12-20",
+  "p1_seed_field_day": "2026-12-20",
   "openmeteo_last_hour": {
-   "marine_currents": "2026-12-28T23:00",
-   "marine_waves": "2026-12-28T23:00",
-   "wind_hf": "2026-12-28T23:00"
+   "marine_currents": "2026-12-29T23:00",
+   "marine_waves": "2026-12-29T23:00",
+   "wind_hf": "2026-12-29T23:00"
   },
-  "afai_hash": "aeb2aa51bdd978ea",
-  "openmeteo_hash": "7efde07640ce23ef",
-  "p1_forcing_hash": "8bf98d484254580d6034edccbc07cfe6",
+  "afai_hash": "b6440b8c4207e503",
+  "openmeteo_hash": "35c3a5b402377522",
+  "p1_forcing_hash": "5d7206b23868f7e2468834a263dedde5",
   "bundle_sha256": "b63e4bdee387484d"
  },
  "disclaimer": "Experimental research forecast, not a warning system. On the 2025\u20132026 test seasons the served model (M2) had Brier skill -0.034 [-0.058, -0.011] versus climatology (negative = worse than climatology). See the track record and methods.",
@@ -32,19 +32,6 @@
    "leads": [
     {
      "lead_days": 1,
-     "target_date": "2026-12-21",
-     "probability": 0.029,
-     "interval_80": [
-      0.0682,
-      0.1107
-     ],
-     "climatology": 0.0517,
-     "issue_time_model_M2_fc": 0.0655,
-     "drift_index_P1": 0.1285,
-     "in_validated_season": false
-    },
-    {
-     "lead_days": 2,
      "target_date": "2026-12-22",
      "probability": 0.029,
      "interval_80": [
@@ -53,11 +40,11 @@
      ],
      "climatology": 0.0517,
      "issue_time_model_M2_fc": 0.0714,
-     "drift_index_P1": 0.1365,
+     "drift_index_P1": 0.1285,
      "in_validated_season": false
     },
     {
-     "lead_days": 3,
+     "lead_days": 2,
      "target_date": "2026-12-23",
      "probability": 0.0818,
      "interval_80": [
@@ -66,12 +53,25 @@
      ],
      "climatology": 0.0517,
      "issue_time_model_M2_fc": 0.0655,
-     "drift_index_P1": 0.1361,
+     "drift_index_P1": 0.1971,
+     "in_validated_season": false
+    },
+    {
+     "lead_days": 3,
+     "target_date": "2026-12-24",
+     "probability": 0.0818,
+     "interval_80": [
+      0.1165,
+      0.1684
+     ],
+     "climatology": 0.0516,
+     "issue_time_model_M2_fc": 0.0655,
+     "drift_index_P1": 0.1299,
      "in_validated_season": false
     },
     {
      "lead_days": 5,
-     "target_date": "2026-12-25",
+     "target_date": "2026-12-26",
      "probability": 0.0447,
      "interval_80": [
       0.0682,
@@ -84,11 +84,11 @@
     },
     {
      "lead_days": 7,
-     "target_date": "2026-12-27",
-     "probability": 0.0904,
+     "target_date": "2026-12-28",
+     "probability": 0.134,
      "interval_80": [
-      0.1165,
-      0.1684
+      0.262,
+      0.322
      ],
      "climatology": 0.0515,
      "issue_time_model_M2_fc": 0.0655,
@@ -105,19 +105,6 @@
    "leads": [
     {
      "lead_days": 1,
-     "target_date": "2026-12-21",
-     "probability": 0.044,
-     "interval_80": [
-      0.0682,
-      0.1107
-     ],
-     "climatology": 0.0517,
-     "issue_time_model_M2_fc": 0.0655,
-     "drift_index_P1": 0.1285,
-     "in_validated_season": false
-    },
-    {
-     "lead_days": 2,
      "target_date": "2026-12-22",
      "probability": 0.044,
      "interval_80": [
@@ -130,21 +117,34 @@
      "in_validated_season": false
     },
     {
-     "lead_days": 3,
+     "lead_days": 2,
      "target_date": "2026-12-23",
+     "probability": 0.1187,
+     "interval_80": [
+      0.262,
+      0.322
+     ],
+     "climatology": 0.0517,
+     "issue_time_model_M2_fc": 0.0655,
+     "drift_index_P1": 0.1727,
+     "in_validated_season": false
+    },
+    {
+     "lead_days": 3,
+     "target_date": "2026-12-24",
      "probability": 0.0904,
      "interval_80": [
       0.1165,
       0.1684
      ],
-     "climatology": 0.0517,
+     "climatology": 0.0516,
      "issue_time_model_M2_fc": 0.0655,
-     "drift_index_P1": 0.133,
+     "drift_index_P1": 0.1299,
      "in_validated_season": false
     },
     {
      "lead_days": 5,
-     "target_date": "2026-12-25",
+     "target_date": "2026-12-26",
      "probability": 0.0447,
      "interval_80": [
       0.0682,
@@ -157,8 +157,8 @@
     },
     {
      "lead_days": 7,
-     "target_date": "2026-12-27",
-     "probability": 0.1122,
+     "target_date": "2026-12-28",
+     "probability": 0.1403,
      "interval_80": [
       0.262,
       0.322
@@ -178,8 +178,8 @@
    "leads": [
     {
      "lead_days": 1,
-     "target_date": "2026-12-21",
-     "probability": 0.029,
+     "target_date": "2026-12-22",
+     "probability": 0.044,
      "interval_80": [
       0.0682,
       0.1107
@@ -191,34 +191,34 @@
     },
     {
      "lead_days": 2,
-     "target_date": "2026-12-22",
-     "probability": 0.044,
+     "target_date": "2026-12-23",
+     "probability": 0.1157,
      "interval_80": [
-      0.0682,
-      0.1107
+      0.262,
+      0.322
      ],
      "climatology": 0.0517,
      "issue_time_model_M2_fc": 0.0655,
-     "drift_index_P1": 0.1338,
+     "drift_index_P1": 0.1393,
      "in_validated_season": false
     },
     {
      "lead_days": 3,
-     "target_date": "2026-12-23",
-     "probability": 0.0818,
+     "target_date": "2026-12-24",
+     "probability": 0.1122,
      "interval_80": [
-      0.1165,
-      0.1684
+      0.262,
+      0.322
      ],
-     "climatology": 0.0517,
+     "climatology": 0.0516,
      "issue_time_model_M2_fc": 0.0655,
-     "drift_index_P1": 0.1268,
+     "drift_index_P1": 0.1299,
      "in_validated_season": false
     },
     {
      "lead_days": 5,
-     "target_date": "2026-12-25",
-     "probability": 0.0447,
+     "target_date": "2026-12-26",
+     "probability": 0.044,
      "interval_80": [
       0.0682,
       0.1107
@@ -230,11 +230,11 @@
     },
     {
      "lead_days": 7,
-     "target_date": "2026-12-27",
-     "probability": 0.0741,
+     "target_date": "2026-12-28",
+     "probability": 0.1187,
      "interval_80": [
-      0.1165,
-      0.1684
+      0.262,
+      0.322
      ],
      "climatology": 0.0515,
      "issue_time_model_M2_fc": 0.0655,
@@ -251,8 +251,8 @@
    "leads": [
     {
      "lead_days": 1,
-     "target_date": "2026-12-21",
-     "probability": 0.029,
+     "target_date": "2026-12-22",
+     "probability": 0.044,
      "interval_80": [
       0.0682,
       0.1107
@@ -264,19 +264,6 @@
     },
     {
      "lead_days": 2,
-     "target_date": "2026-12-22",
-     "probability": 0.044,
-     "interval_80": [
-      0.0682,
-      0.1107
-     ],
-     "climatology": 0.0517,
-     "issue_time_model_M2_fc": 0.0655,
-     "drift_index_P1": 0.1338,
-     "in_validated_season": false
-    },
-    {
-     "lead_days": 3,
      "target_date": "2026-12-23",
      "probability": 0.0818,
      "interval_80": [
@@ -285,12 +272,25 @@
      ],
      "climatology": 0.0517,
      "issue_time_model_M2_fc": 0.0655,
-     "drift_index_P1": 0.133,
+     "drift_index_P1": 0.1366,
+     "in_validated_season": false
+    },
+    {
+     "lead_days": 3,
+     "target_date": "2026-12-24",
+     "probability": 0.1122,
+     "interval_80": [
+      0.262,
+      0.322
+     ],
+     "climatology": 0.0516,
+     "issue_time_model_M2_fc": 0.0655,
+     "drift_index_P1": 0.1299,
      "in_validated_season": false
     },
     {
      "lead_days": 5,
-     "target_date": "2026-12-25",
+     "target_date": "2026-12-26",
      "probability": 0.0447,
      "interval_80": [
       0.0682,
@@ -303,8 +303,8 @@
     },
     {
      "lead_days": 7,
-     "target_date": "2026-12-27",
-     "probability": 0.0647,
+     "target_date": "2026-12-28",
+     "probability": 0.0741,
      "interval_80": [
       0.1165,
       0.1684
@@ -324,7 +324,7 @@
    "leads": [
     {
      "lead_days": 1,
-     "target_date": "2026-12-21",
+     "target_date": "2026-12-22",
      "probability": 0.044,
      "interval_80": [
       0.0682,
@@ -337,19 +337,6 @@
     },
     {
      "lead_days": 2,
-     "target_date": "2026-12-22",
-     "probability": 0.044,
-     "interval_80": [
-      0.0682,
-      0.1107
-     ],
-     "climatology": 0.0517,
-     "issue_time_model_M2_fc": 0.0655,
-     "drift_index_P1": 0.1312,
-     "in_validated_season": false
-    },
-    {
-     "lead_days": 3,
      "target_date": "2026-12-23",
      "probability": 0.0447,
      "interval_80": [
@@ -358,12 +345,25 @@
      ],
      "climatology": 0.0517,
      "issue_time_model_M2_fc": 0.0655,
-     "drift_index_P1": 0.1393,
+     "drift_index_P1": 0.1366,
+     "in_validated_season": false
+    },
+    {
+     "lead_days": 3,
+     "target_date": "2026-12-24",
+     "probability": 0.0447,
+     "interval_80": [
+      0.0682,
+      0.1107
+     ],
+     "climatology": 0.0516,
+     "issue_time_model_M2_fc": 0.0655,
+     "drift_index_P1": 0.1299,
      "in_validated_season": false
     },
     {
      "lead_days": 5,
-     "target_date": "2026-12-25",
+     "target_date": "2026-12-26",
      "probability": 0.0447,
      "interval_80": [
       0.0682,
@@ -376,7 +376,7 @@
     },
     {
      "lead_days": 7,
-     "target_date": "2026-12-27",
+     "target_date": "2026-12-28",
      "probability": 0.0447,
      "interval_80": [
       0.0682,
@@ -397,19 +397,6 @@
    "leads": [
     {
      "lead_days": 1,
-     "target_date": "2026-12-21",
-     "probability": 0.044,
-     "interval_80": [
-      0.0682,
-      0.1107
-     ],
-     "climatology": 0.0517,
-     "issue_time_model_M2_fc": 0.0655,
-     "drift_index_P1": 0.1285,
-     "in_validated_season": false
-    },
-    {
-     "lead_days": 2,
      "target_date": "2026-12-22",
      "probability": 0.044,
      "interval_80": [
@@ -418,11 +405,11 @@
      ],
      "climatology": 0.0517,
      "issue_time_model_M2_fc": 0.0655,
-     "drift_index_P1": 0.1365,
+     "drift_index_P1": 0.1303,
      "in_validated_season": false
     },
     {
-     "lead_days": 3,
+     "lead_days": 2,
      "target_date": "2026-12-23",
      "probability": 0.044,
      "interval_80": [
@@ -431,13 +418,26 @@
      ],
      "climatology": 0.0517,
      "issue_time_model_M2_fc": 0.0655,
-     "drift_index_P1": 0.1393,
+     "drift_index_P1": 0.1366,
+     "in_validated_season": false
+    },
+    {
+     "lead_days": 3,
+     "target_date": "2026-12-24",
+     "probability": 0.0447,
+     "interval_80": [
+      0.0682,
+      0.1107
+     ],
+     "climatology": 0.0516,
+     "issue_time_model_M2_fc": 0.0655,
+     "drift_index_P1": 0.1299,
      "in_validated_season": false
     },
     {
      "lead_days": 5,
-     "target_date": "2026-12-25",
-     "probability": 0.0447,
+     "target_date": "2026-12-26",
+     "probability": 0.044,
      "interval_80": [
       0.0682,
       0.1107
@@ -449,11 +449,11 @@
     },
     {
      "lead_days": 7,
-     "target_date": "2026-12-27",
-     "probability": 0.0647,
+     "target_date": "2026-12-28",
+     "probability": 0.044,
      "interval_80": [
-      0.1165,
-      0.1684
+      0.0682,
+      0.1107
      ],
      "climatology": 0.0515,
      "issue_time_model_M2_fc": 0.0655,
@@ -470,8 +470,21 @@
    "leads": [
     {
      "lead_days": 1,
-     "target_date": "2026-12-21",
-     "probability": 0.029,
+     "target_date": "2026-12-22",
+     "probability": 0.0447,
+     "interval_80": [
+      0.0682,
+      0.1107
+     ],
+     "climatology": 0.0517,
+     "issue_time_model_M2_fc": 0.0655,
+     "drift_index_P1": 0.1303,
+     "in_validated_season": false
+    },
+    {
+     "lead_days": 2,
+     "target_date": "2026-12-23",
+     "probability": 0.044,
      "interval_80": [
       0.0682,
       0.1107
@@ -482,34 +495,21 @@
      "in_validated_season": false
     },
     {
-     "lead_days": 2,
-     "target_date": "2026-12-22",
-     "probability": 0.044,
-     "interval_80": [
-      0.0682,
-      0.1107
-     ],
-     "climatology": 0.0517,
-     "issue_time_model_M2_fc": 0.0655,
-     "drift_index_P1": 0.1537,
-     "in_validated_season": false
-    },
-    {
      "lead_days": 3,
-     "target_date": "2026-12-23",
+     "target_date": "2026-12-24",
      "probability": 0.044,
      "interval_80": [
       0.0682,
       0.1107
      ],
-     "climatology": 0.0517,
+     "climatology": 0.0516,
      "issue_time_model_M2_fc": 0.0655,
      "drift_index_P1": 0.133,
      "in_validated_season": false
     },
     {
      "lead_days": 5,
-     "target_date": "2026-12-25",
+     "target_date": "2026-12-26",
      "probability": 0.044,
      "interval_80": [
       0.0682,
@@ -522,7 +522,7 @@
     },
     {
      "lead_days": 7,
-     "target_date": "2026-12-27",
+     "target_date": "2026-12-28",
      "probability": 0.0447,
      "interval_80": [
       0.0682,
@@ -543,8 +543,21 @@
    "leads": [
     {
      "lead_days": 1,
-     "target_date": "2026-12-21",
-     "probability": 0.029,
+     "target_date": "2026-12-22",
+     "probability": 0.0447,
+     "interval_80": [
+      0.0682,
+      0.1107
+     ],
+     "climatology": 0.0517,
+     "issue_time_model_M2_fc": 0.0655,
+     "drift_index_P1": 0.134,
+     "in_validated_season": false
+    },
+    {
+     "lead_days": 2,
+     "target_date": "2026-12-23",
+     "probability": 0.044,
      "interval_80": [
       0.0682,
       0.1107
@@ -555,34 +568,21 @@
      "in_validated_season": false
     },
     {
-     "lead_days": 2,
-     "target_date": "2026-12-22",
-     "probability": 0.044,
-     "interval_80": [
-      0.0682,
-      0.1107
-     ],
-     "climatology": 0.0517,
-     "issue_time_model_M2_fc": 0.0655,
-     "drift_index_P1": 0.1598,
-     "in_validated_season": false
-    },
-    {
      "lead_days": 3,
-     "target_date": "2026-12-23",
+     "target_date": "2026-12-24",
      "probability": 0.044,
      "interval_80": [
       0.0682,
       0.1107
      ],
-     "climatology": 0.0517,
+     "climatology": 0.0516,
      "issue_time_model_M2_fc": 0.0655,
      "drift_index_P1": 0.1299,
      "in_validated_season": false
     },
     {
      "lead_days": 5,
-     "target_date": "2026-12-25",
+     "target_date": "2026-12-26",
      "probability": 0.044,
      "interval_80": [
       0.0682,
@@ -595,7 +595,7 @@
     },
     {
      "lead_days": 7,
-     "target_date": "2026-12-27",
+     "target_date": "2026-12-28",
      "probability": 0.0447,
      "interval_80": [
       0.0682,
